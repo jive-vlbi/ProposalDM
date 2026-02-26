@@ -209,11 +209,11 @@ publishing {
 //        shouldRunAfter(tasks.withType<Sign>())
 //}
 
-signing {
-        setRequired { !project.version.toString().endsWith("-SNAPSHOT") && !project.hasProperty("skipSigning") }
-
-        if (!project.hasProperty("skipSigning")) {
-                useGpgCmd()
-                sign(publishing.publications["mavenJava"])
-        }
-}
+//signing {
+//        setRequired { !project.version.toString().endsWith("-SNAPSHOT") && !project.hasProperty("skipSigning") }
+//
+//        if (!project.hasProperty("skipSigning")) {
+//                useGpgCmd()
+//                sign(publishing.publications["mavenJava"])
+//        }
+//}
