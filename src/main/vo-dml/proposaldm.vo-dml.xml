@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2025-07-28T17:06:31Z</lastModified>
+      <lastModified>2026-02-17T13:57:01Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -329,6 +329,19 @@
                  <description>the technical goals of the proposal</description>	    
                  <datatype>
                     <vodml-ref>proposal:TechnicalGoal</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+                 <isOrdered>true</isOrdered>
+               </composition>
+               <composition>
+                 <vodml-id>AbstractProposal.requestedResources</vodml-id>
+                 <name>requestedResources</name>
+                 <description>the requested resources for the observation</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:RequestedResources</vodml-ref>
                  </datatype>
                  <multiplicity>
                    <minOccurs>1</minOccurs>
@@ -1069,6 +1082,18 @@
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </reference>
+               <reference>
+                 <vodml-id>Observation.requestedResources</vodml-id>
+                 <name>requestedResources</name>
+                 <description>The requested resources for the observation, optional as it an extension for the EVN and will not be available for imported proposals</description>	    
+                 <datatype>
+                   <vodml-ref>proposal:RequestedResources</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </reference>
                <composition>
                  <vodml-id>Observation.constraints</vodml-id>
                  <name>constraints</name>
@@ -1140,5 +1165,34 @@
                  </multiplicity>
                  <isOrdered>true</isOrdered>
                </composition>
+            </objectType>
+            <objectType>
+               <vodml-id>RequestedResources</vodml-id>
+               <name>RequestedResources</name>
+               <description></description>	    
+               <attribute>
+                 <vodml-id>RequestedResources.name</vodml-id>
+                 <name>name</name>
+                 <description>An optional descriptive name for the resource</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>RequestedResources.planObsConfig</vodml-id>
+                 <name>planObsConfig</name>
+                 <description>URL extension for EVN Observation Planner configuration</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
             </objectType>
 </vo-dml:model>

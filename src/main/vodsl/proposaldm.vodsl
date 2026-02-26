@@ -34,6 +34,7 @@ observations, although the intention is that information about targets etc. coul
     targets: Target @* as composition "the targets of the proposal";
     fields: Field @* as composition "the fields observed in the proposal";
     technicalGoals: TechnicalGoal @+ as ordered composition "the technical goals of the proposal";
+    requestedResources: RequestedResources @+ as ordered composition "the requested resources for the observation";
     observations : Observation @+ as ordered composition "the proposed observations";
  //   submitted: ivoa:boolean @? "whether the proposal is submitted"; //note that submitted proposals are not expected to be editable..  made optional to allow for not setting for not submitted proposals
     
@@ -216,6 +217,7 @@ observations, although the intention is that information about targets etc. coul
  	target @* references Target  "The actual target of the observation"; //IMPL this chould be multiple if field is to have any separate meaning - however aggregation pattern is discouraged.
  	field references Field "The Field for the observation";
  	technicalGoal references TechnicalGoal "The technical goals of the observation";
+      requestedResources @? references RequestedResources "The requested resources for the observation, optional as it an extension for the EVN and will not be available for imported proposals";
  	constraints: ObservingConstraint @* as ordered composition "any constraints on the observation";
   
  }
@@ -246,5 +248,8 @@ Delay  ""
  	
  }
  
- 
+ otype RequestedResources {
+      name: ivoa:string @? "An optional descriptive name for the resource";
+      planObsConfig: ivoa:string "URL extension for EVN Observation Planner configuration";
+}
  

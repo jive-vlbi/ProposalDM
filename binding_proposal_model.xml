@@ -17,6 +17,9 @@
     <type-detail vodml-id="AbstractProposal.summary">
         <length>1024</length>
     </type-detail>
+    <type-detail vodml-id="RequestedResources.planObsConfig">
+        <length>10000</length>
+    </type-detail>
 
 
 </model>
