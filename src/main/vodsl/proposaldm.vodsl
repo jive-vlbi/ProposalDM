@@ -72,6 +72,7 @@ observations, although the intention is that information about targets etc. coul
  	person references Person "the investigator";
  	type : InvestigatorKind "the investigator type";
  	forPhD : ivoa:boolean @? "is the investigator making proposal for their PhD"; //IMPL - might be better attached to ObservingProposal directly
+      isContactAuthor : ivoa:boolean "is this investigator the person for communication with the team"
  }
  
  

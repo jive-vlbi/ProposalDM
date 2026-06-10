@@ -47,8 +47,8 @@ public abstract class BaseExample {
 
     };
     protected  List<Investigator> investigators = makeList(
-            new Investigator ( people[0], InvestigatorKind.PI, false ),
-            new Investigator ( people[1], InvestigatorKind.COI, true  ));
+            new Investigator ( people[0], InvestigatorKind.PI, false, true ),
+            new Investigator ( people[1], InvestigatorKind.COI, true, false ));
 
     protected  Reviewer[] reviewers = {new Reviewer(people[2]),
             new Reviewer(people[3]),
