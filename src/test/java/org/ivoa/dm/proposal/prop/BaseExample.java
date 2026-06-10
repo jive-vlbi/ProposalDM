@@ -33,8 +33,8 @@ public abstract class BaseExample {
 
     protected  static  final  SpaceSys ICRS_SYS = new SpaceSys().withFrame(new SpaceFrame(new StdRefLocation("BARYCENTER"), "ICRS", null, ""));//FIXME - this should really define the frame better - STC coords library  should have some standard model instances...
     protected  static final Organization[] institutes = {
-            new Organization("org", "org address",new Ivoid("ivo://org/anorg"), null),//TODO is null same as not setting?
-            new Organization("org2", "org2 address",new Ivoid("ivo://org/org2"), null)
+            new Organization("org", "org address",new Ivoid("ivo://org/anorg"), null, null),//TODO is null same as not setting?
+            new Organization("org2", "org2 address",new Ivoid("ivo://org/org2"), null, null)
 
     };
 

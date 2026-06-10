@@ -14,6 +14,8 @@ observations, although the intention is that information about targets etc. coul
 
  
  primitive WikiDataId -> ivoa:stringIdentifier "a WikiData identifier"
+ primitive RorId      -> ivoa:stringIdentifier
+ 
  enum ProposalKind  //IMPL -is this universal enough to be an enum?
  {
  	Standard "Normal proposal",
@@ -79,7 +81,7 @@ observations, although the intention is that information about targets etc. coul
  	address : ivoa:string "";
  	ivoid : ivoa:ivoid @? "the registry identifier for the organization"; 	// IMPL perhaps do this more
  	wikiId : WikiDataId @? "the wikidata id for the Organization";
- 	
+	rorId : RorId @? "the RoR ID of the the Organization";
  }
  
    
