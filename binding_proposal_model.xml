@@ -12,7 +12,7 @@
          discriminatorColumnLength="64"
           schema="pdm"/>
     <type-detail vodml-id="Justification.text">
-        <length>10000</length>
+        <length>15000</length>
     </type-detail>
     <type-detail vodml-id="AbstractProposal.summary">
         <length>1024</length>
