@@ -229,7 +229,7 @@ observations, although the intention is that information about targets etc. coul
  }
  
  otype CalibrationObservation -> Observation "An observation that is intended for calibration"{
- 	intent : CalibrationTarget_intendedUse "The use of the calibration observation";
+ 	intents : CalibrationTarget_intendedUse @+ "The use(s) of the calibration observation";
  }
  
  enum CalibrationTarget_intendedUse  "" //IMPL is this enum sufficient - does it cover the range of values is it more appropriate to have an extensible type?
