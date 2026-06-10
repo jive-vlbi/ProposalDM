@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-02-17T13:57:01Z</lastModified>
+      <lastModified>2026-06-09T14:26:30Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -29,6 +29,14 @@
       <vodml-id>WikiDataId</vodml-id>
       <name>WikiDataId</name>
       <description>a WikiData identifier</description>	    
+      <extends>
+         <vodml-ref>ivoa:stringIdentifier</vodml-ref>
+      </extends>
+      </primitiveType>
+      <primitiveType >
+      <vodml-id>RorId</vodml-id>
+      <name>RorId</name>
+      <description></description>	    
       <extends>
          <vodml-ref>ivoa:stringIdentifier</vodml-ref>
       </extends>
@@ -362,6 +370,42 @@
                  </multiplicity>
                  <isOrdered>true</isOrdered>
                </composition>
+               <composition>
+                 <vodml-id>AbstractProposal.eMerlin</vodml-id>
+                 <name>eMerlin</name>
+                 <description>does the proposal request eMERLIN</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:ExtraRequirementJustification</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </composition>
+               <composition>
+                 <vodml-id>AbstractProposal.eVlbi</vodml-id>
+                 <name>eVlbi</name>
+                 <description>does the proposal require eVLBI</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:ExtraRequirementJustification</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </composition>
+               <composition>
+                 <vodml-id>AbstractProposal.triggered</vodml-id>
+                 <name>triggered</name>
+                 <description>does the proposal request triggered observations</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:ExtraRequirementJustification</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </composition>
             </objectType>
             <objectType>
                <vodml-id>ObservingProposal</vodml-id>
@@ -481,6 +525,18 @@
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </attribute>
+               <attribute>
+                 <vodml-id>Investigator.isContactAuthor</vodml-id>
+                 <name>isContactAuthor</name>
+                 <description>is this investigator the person for communication with the team</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:boolean</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
             </objectType>
             <objectType>
                <vodml-id>Organization</vodml-id>
@@ -534,6 +590,18 @@
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </attribute>
+               <attribute>
+                 <vodml-id>Organization.rorId</vodml-id>
+                 <name>rorId</name>
+                 <description>the RoR ID of the the Organization</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:RorId</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
             </objectType>
             <objectType>
                <vodml-id>Justification</vodml-id>
@@ -562,6 +630,35 @@
                  </datatype>
                  <multiplicity>
                    <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
+            <objectType>
+               <vodml-id>ExtraRequirementJustification</vodml-id>
+               <name>ExtraRequirementJustification</name>
+               <description>Extra requirement for the proposal that needs a specific justification.</description>	    
+               <attribute>
+                 <vodml-id>ExtraRequirementJustification.isActive</vodml-id>
+                 <name>isActive</name>
+                 <description>is this requirement active</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:boolean</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>ExtraRequirementJustification.justification</vodml-id>
+                 <name>justification</name>
+                 <description>the justification for this requirement</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </attribute>
@@ -1124,15 +1221,15 @@
                   <vodml-ref>proposal:Observation</vodml-ref>
                </extends>
                <attribute>
-                 <vodml-id>CalibrationObservation.intent</vodml-id>
-                 <name>intent</name>
-                 <description>The use of the calibration observation</description>	    
+                 <vodml-id>CalibrationObservation.intents</vodml-id>
+                 <name>intents</name>
+                 <description>The use(s) of the calibration observation</description>	    
                  <datatype>
                     <vodml-ref>proposal:CalibrationTarget_intendedUse</vodml-ref>
                  </datatype>
                  <multiplicity>
                    <minOccurs>1</minOccurs>
-                   <maxOccurs>1</maxOccurs>
+                   <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                </attribute>
             </objectType>
