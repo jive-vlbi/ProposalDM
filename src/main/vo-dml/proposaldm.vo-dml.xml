@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-09T14:26:30Z</lastModified>
+      <lastModified>2026-06-11T11:45:45Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1139,6 +1139,35 @@
                  </multiplicity>
                </attribute>
             </objectType>
+            <objectType>
+               <vodml-id>Monitoring</vodml-id>
+               <name>Monitoring</name>
+               <description>Monitoring specifications for the observation</description>	    
+               <attribute>
+                 <vodml-id>Monitoring.numberOfEpochs</vodml-id>
+                 <name>numberOfEpochs</name>
+                 <description>Number of epochs to observe</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:integer</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>Monitoring.cadenceDescription</vodml-id>
+                 <name>cadenceDescription</name>
+                 <description>Description of the cadence of the epochs</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
             <objectType abstract="true">
                <vodml-id>Observation</vodml-id>
                <name>Observation</name>
@@ -1203,6 +1232,18 @@
                    <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                  <isOrdered>true</isOrdered>
+               </composition>
+               <composition>
+                 <vodml-id>Observation.monitoring</vodml-id>
+                 <name>monitoring</name>
+                 <description>monitoring specifications for the observation</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:Monitoring</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
                </composition>
             </objectType>
             <objectType>

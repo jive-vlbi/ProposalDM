@@ -222,6 +222,12 @@ observations, although the intention is that information about targets etc. coul
  	desiredDynamicRange:  ivoa:RealQuantity @?  "";  //TODO sensitivity or dynamic range?
  	representativeSpectralPoint: ivoa:RealQuantity "the the point in the EM where these parameters should be evaluated";
  }
+
+ otype Monitoring "Monitoring specifications for the observation"
+ {
+      numberOfEpochs: ivoa:integer @? "Number of epochs to observe";
+      cadenceDescription: ivoa:string @? "Description of the cadence of the epochs";
+ }
  
  
  abstract otype Observation "An observation - a pointing of the telescope at a part of the sky, occurs in a single non-overlapping time period" {
@@ -230,7 +236,7 @@ observations, although the intention is that information about targets etc. coul
  	technicalGoal references TechnicalGoal "The technical goals of the observation";
       requestedResources @? references RequestedResources "The requested resources for the observation, optional as it an extension for the EVN and will not be available for imported proposals";
  	constraints: ObservingConstraint @* as ordered composition "any constraints on the observation";
-  
+      monitoring: Monitoring @? as composition "monitoring specifications for the observation";
  }
  
  otype TargetObservation -> Observation "an observation of the scientific target "{
