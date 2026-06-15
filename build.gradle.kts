@@ -42,6 +42,33 @@ tasks.named("vodmlSite") {
         dependsOn("vodslToVodml")
 }
 
+tasks.register<Exec>("patchGeneratedVodmlJava") {
+        dependsOn("vodmlJavaGenerate")
+        val patchFile = layout.projectDirectory.file("patches/vlbi-observation-join-tables.patch")
+        inputs.file(patchFile)
+        outputs.file(layout.buildDirectory.file("generated/sources/vodml/java/org/ivoa/dm/proposal/prop/VlbiObservation.java"))
+        commandLine("bash", "-c", """
+                set -e
+                patch_file="${patchFile.asFile.absolutePath}"
+                if patch --dry-run -N -p1 -i "${'$'}patch_file" >/dev/null; then
+                        patch -N -p1 -i "${'$'}patch_file"
+                elif patch --dry-run -R -p1 -i "${'$'}patch_file" >/dev/null; then
+                        echo "Patch already applied: ${'$'}patch_file"
+                else
+                        echo "Patch cannot be applied: ${'$'}patch_file" >&2
+                        exit 1
+                fi
+        """.trimIndent())
+}
+
+tasks.named("compileJava") {
+        dependsOn("patchGeneratedVodmlJava")
+}
+
+tasks.named("javadoc") {
+        dependsOn("patchGeneratedVodmlJava")
+}
+
 java {
         toolchain {
                 languageVersion.set(JavaLanguageVersion.of(21)) // moved to Java 21
@@ -54,6 +81,7 @@ java {
 
 //make the fact that sources are generated explicit (gets rid of warning that it will not work in gradle 8)- see https://melix.github.io/blog/2021/10/gradle-quickie-dependson.html
 tasks.named<Jar>("sourcesJar") {
+        dependsOn("patchGeneratedVodmlJava")
         from(tasks.named("vodmlGenerateJava"))
 }
 

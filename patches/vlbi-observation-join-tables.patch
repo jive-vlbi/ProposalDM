@@ -1,0 +1,29 @@
+diff --git a/build/generated/sources/vodml/java/org/ivoa/dm/proposal/prop/VlbiObservation.java b/build/generated/sources/vodml/java/org/ivoa/dm/proposal/prop/VlbiObservation.java
+--- a/build/generated/sources/vodml/java/org/ivoa/dm/proposal/prop/VlbiObservation.java
++++ b/build/generated/sources/vodml/java/org/ivoa/dm/proposal/prop/VlbiObservation.java
+@@ -61,6 +61,12 @@
+                   
+                   
+ @jakarta.persistence.ManyToMany( cascade = {  jakarta.persistence.CascadeType.REFRESH } )
++@jakarta.persistence.JoinTable(
++    name = "VlbiObservation_PhaseReference",
++    schema = "pdm",
++    joinColumns = @jakarta.persistence.JoinColumn(name = "VlbiObservation_ID"),
++    inverseJoinColumns = @jakarta.persistence.JoinColumn(name = "phaseReference_ID")
++)
+               
+   @com.fasterxml.jackson.databind.annotation.JsonTypeIdResolver(value = org.ivoa.vodml.json.VodmlTypeResolver.class)
+    //   @com.fasterxml.jackson.annotation.JsonTypeInfo (use = com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include = com.fasterxml.jackson.annotation.JsonTypeInfo.As.WRAPPER_OBJECT )
+@@ -86,6 +92,12 @@
+                   
+                   
+ @jakarta.persistence.ManyToMany( cascade = {  jakarta.persistence.CascadeType.REFRESH } )
++@jakarta.persistence.JoinTable(
++    name = "VlbiObservation_CheckSource",
++    schema = "pdm",
++    joinColumns = @jakarta.persistence.JoinColumn(name = "VlbiObservation_ID"),
++    inverseJoinColumns = @jakarta.persistence.JoinColumn(name = "checkSource_ID")
++)
+               
+   @com.fasterxml.jackson.databind.annotation.JsonTypeIdResolver(value = org.ivoa.vodml.json.VodmlTypeResolver.class)
+    //   @com.fasterxml.jackson.annotation.JsonTypeInfo (use = com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include = com.fasterxml.jackson.annotation.JsonTypeInfo.As.WRAPPER_OBJECT )

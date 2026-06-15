@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-11T11:45:45Z</lastModified>
+      <lastModified>2026-06-11T14:05:29Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1273,6 +1273,38 @@
                    <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                </attribute>
+            </objectType>
+            <objectType>
+               <vodml-id>VlbiObservation</vodml-id>
+               <name>VlbiObservation</name>
+               <description>An observation that is intended for VLBI</description>	    
+               <extends>
+                  <vodml-ref>proposal:Observation</vodml-ref>
+               </extends>
+               <reference>
+                 <vodml-id>VlbiObservation.phaseReference</vodml-id>
+                 <name>phaseReference</name>
+                 <description>The phase reference sources for this observation</description>	    
+                 <datatype>
+                   <vodml-ref>proposal:Target</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+               </reference>
+               <reference>
+                 <vodml-id>VlbiObservation.checkSource</vodml-id>
+                 <name>checkSource</name>
+                 <description>The check source for this observation</description>	    
+                 <datatype>
+                   <vodml-ref>proposal:Target</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+               </reference>
             </objectType>
             <objectType>
                <vodml-id>TechnicalGoal</vodml-id>
