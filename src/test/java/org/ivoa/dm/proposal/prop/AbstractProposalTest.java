@@ -200,8 +200,8 @@ public void testObservations() {
        assertEquals( 1, proposal.observations.size(), "number of observations");
        Observation obs = proposal.observations.get(0);
        assertNotNull(obs.target);
-   assertInstanceOf(CelestialTarget.class, obs.target.get(0));
-       CelestialTarget target = (CelestialTarget)obs.target.get(0);
+   assertInstanceOf(CelestialTarget.class, obs.target);
+       CelestialTarget target = (CelestialTarget)obs.target;
        SpaceSys cosys = target.sourceCoordinates.getCoordSys();
        assertNotNull(cosys);
        
@@ -284,7 +284,7 @@ public void testObservations() {
       Observation obs = proposal.observations.get(0);
       assertNotNull(obs.target);
       em.getTransaction().begin();
-      em.remove(obs.target.get(0)); // TODO perhaps really want to investigate list member deletion more...
+      em.remove(obs.target); // TODO perhaps really want to investigate list member deletion more...
       em.getTransaction().commit();
 
 
@@ -310,7 +310,7 @@ public void testObservations() {
       em.getTransaction().begin();
       assertNotNull(obs.target);
 
-      em.remove(obs.target.get(0)); // TODO perhaps really want to investigate list member deletion more...
+      em.remove(obs.target); // TODO perhaps really want to investigate list member deletion more...
       em.getTransaction().commit();
 
 

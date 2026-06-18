@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-11T14:05:29Z</lastModified>
+      <lastModified>2026-06-17T14:32:53Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1180,8 +1180,8 @@
                    <vodml-ref>proposal:Target</vodml-ref>
                  </datatype>
                  <multiplicity>
-                   <minOccurs>0</minOccurs>
-                   <maxOccurs>-1</maxOccurs>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </reference>
                <reference>

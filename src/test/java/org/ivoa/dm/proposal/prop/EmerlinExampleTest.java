@@ -133,8 +133,8 @@ class EmerlinExampleTest extends AbstractProposalTest {
        model.processReferences();
        final ObservingProposal cprop = new ObservingProposal(proposal);
        cprop.updateClonedReferences();
-       proposal.observations.get(0).target.get(0).sourceName="changed";
-       assertEquals("fictional", cprop.observations.get(0).target.get(0).sourceName);
+       proposal.observations.get(0).target.sourceName="changed";
+       assertEquals("fictional", cprop.observations.get(0).target.sourceName);
        
        Observation obs = proposal.getObservations().get(0);
        Observation obs2 = obs.copyMe();

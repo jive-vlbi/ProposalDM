@@ -91,7 +91,7 @@ public class ExampleProposal extends BaseExample implements ProposalGenerator{
             pr.technicalGoals = makeList(tgoal);
                   List<Observation> obs =makeList( //IMPL note the wrapping in a new ArrayList as otherwise the list is readonly, and we want to add observations in the tests
                         createTargetObservation(t -> {
-                                  t.target = makeList(target);
+                                  t.target = target;
                                   t.field = field;
                                   t.technicalGoal = tgoal;
                                   t.constraints = makeList(
