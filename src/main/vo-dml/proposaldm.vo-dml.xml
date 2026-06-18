@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-17T14:32:53Z</lastModified>
+      <lastModified>2026-06-18T12:37:29Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -106,28 +106,8 @@
                     <description></description>	    
                   </literal>	
                   <literal>
-                    <vodml-id>CalibrationTarget_intendedUse.Atmospheric</vodml-id>
-                    <name>Atmospheric</name>
-                    <description>used to measure atmospheric effects</description>	    
-                  </literal>	
-                  <literal>
                     <vodml-id>CalibrationTarget_intendedUse.Bandpass</vodml-id>
                     <name>Bandpass</name>
-                    <description></description>	    
-                  </literal>	
-                  <literal>
-                    <vodml-id>CalibrationTarget_intendedUse.Phase</vodml-id>
-                    <name>Phase</name>
-                    <description></description>	    
-                  </literal>	
-                  <literal>
-                    <vodml-id>CalibrationTarget_intendedUse.Pointing</vodml-id>
-                    <name>Pointing</name>
-                    <description></description>	    
-                  </literal>	
-                  <literal>
-                    <vodml-id>CalibrationTarget_intendedUse.Focus</vodml-id>
-                    <name>Focus</name>
                     <description></description>	    
                   </literal>	
                   <literal>
@@ -136,8 +116,8 @@
                     <description></description>	    
                   </literal>	
                   <literal>
-                    <vodml-id>CalibrationTarget_intendedUse.Delay</vodml-id>
-                    <name>Delay</name>
+                    <vodml-id>CalibrationTarget_intendedUse.Fringefinder</vodml-id>
+                    <name>Fringefinder</name>
                     <description></description>	    
                   </literal>	
             </enumeration>
@@ -1269,7 +1249,7 @@
                     <vodml-ref>proposal:CalibrationTarget_intendedUse</vodml-ref>
                  </datatype>
                  <multiplicity>
-                   <minOccurs>1</minOccurs>
+                   <minOccurs>0</minOccurs>
                    <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                </attribute>
