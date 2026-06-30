@@ -173,7 +173,6 @@ public abstract class AbstractProposalTest extends org.ivoa.vodml.testing.Abstra
         Observation obs = proposal.getObservations().get(0);
         TechnicalGoal tech = obs.getTechnicalGoal();
         assertNotNull(tech);
-        assertEquals( 2,tech.spectrum.size(), "number of spectral setups");
     }
 
 

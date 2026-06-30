@@ -9,10 +9,8 @@
 
 package org.ivoa.dm.proposal.prop;
 
-import static org.ivoa.dm.proposal.prop.ExpectedSpectralLine.createExpectedSpectralLine;
 import static org.ivoa.dm.proposal.prop.ObservingProposal.createObservingProposal;
 import static org.ivoa.dm.proposal.prop.PerformanceParameters.createPerformanceParameters;
-import static org.ivoa.dm.proposal.prop.ScienceSpectralWindow.createScienceSpectralWindow;
 import static org.ivoa.dm.proposal.prop.SpectralWindowSetup.createSpectralWindowSetup;
 import static org.ivoa.dm.proposal.prop.TargetObservation.createTargetObservation;
 
@@ -54,35 +52,6 @@ public class ExampleProposal extends BaseExample implements ProposalGenerator{
                                           p.desiredLargestScale = new RealQuantity(0.1, degrees);
                                           p.representativeSpectralPoint = new RealQuantity(1.5, ghz);
                                       });
-                                      g.spectrum = makeList(
-                                            createScienceSpectralWindow(ssw -> {
-                                                ssw.spectralWindowSetup = createSpectralWindowSetup(sw -> { // continuum
-                                                    sw.start = new RealQuantity(1.2, ghz);
-                                                    sw.end = new RealQuantity(1.7, ghz);
-                                                    sw.spectralResolution = new RealQuantity(0.5, ghz);
-                                                    sw.isSkyFrequency = true;
-                                                    sw.polarization = PolStateEnum.LL; //IMPL really want a list here - or repeat the whole spectralwindow setup for each poln
-    
-                                                });
-                                            }),
-    
-                                            createScienceSpectralWindow(ssw -> { // narrow window for line
-                                                ssw.expectedSpectralLine = makeList(createExpectedSpectralLine(sl -> {
-                                                    sl.restFrequency = new RealQuantity(1.4204058, ghz);
-                                                    sl.description = "HI";
-                                                    sl.splatalogId = new StringIdentifier("00101");//IMPL is stringIdentifier really useful?
-    
-                                                }));
-                                                ssw.spectralWindowSetup = createSpectralWindowSetup(sw -> {
-                                                    sw.start = new RealQuantity(1.41, ghz);
-                                                    sw.end = new RealQuantity(1.43, ghz);
-                                                    sw.spectralResolution = new RealQuantity(100.0, khz);
-                                                    sw.isSkyFrequency = false; // exact freq depends on the source...
-                                                    sw.polarization = PolStateEnum.LL;
-                                                });
-    
-                                            })
-                                      );
                                   });
         // set up the specific proposal
         ObservingProposal proposal = createObservingProposal(proposalCommonSetup().andThen(pr -> {

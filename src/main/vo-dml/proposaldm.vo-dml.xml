@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-18T12:37:29Z</lastModified>
+      <lastModified>2026-06-30T09:50:01Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -972,89 +972,6 @@
                </extends>
             </objectType>
             <objectType>
-               <vodml-id>ScienceSpectralWindow</vodml-id>
-               <name>ScienceSpectralWindow</name>
-               <description>A spectral window for science use.</description>	    
-               <attribute>
-                 <vodml-id>ScienceSpectralWindow.spectralWindowSetup</vodml-id>
-                 <name>spectralWindowSetup</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>proposal:SpectralWindowSetup</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>0</minOccurs>
-                   <maxOccurs>1</maxOccurs>
-                 </multiplicity>
-               </attribute>
-               <composition>
-                 <vodml-id>ScienceSpectralWindow.expectedSpectralLine</vodml-id>
-                 <name>expectedSpectralLine</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>proposal:ExpectedSpectralLine</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>0</minOccurs>
-                   <maxOccurs>-1</maxOccurs>
-                 </multiplicity>
-                 <isOrdered>true</isOrdered>
-               </composition>
-            </objectType>
-            <objectType>
-               <vodml-id>ExpectedSpectralLine</vodml-id>
-               <name>ExpectedSpectralLine</name>
-               <description>Brief description of a spectral line.</description>	    
-               <attribute>
-                 <vodml-id>ExpectedSpectralLine.restFrequency</vodml-id>
-                 <name>restFrequency</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>1</minOccurs>
-                   <maxOccurs>1</maxOccurs>
-                 </multiplicity>
-               </attribute>
-               <attribute>
-                 <vodml-id>ExpectedSpectralLine.transition</vodml-id>
-                 <name>transition</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>ivoa:string</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>0</minOccurs>
-                   <maxOccurs>1</maxOccurs>
-                 </multiplicity>
-               </attribute>
-               <attribute>
-                 <vodml-id>ExpectedSpectralLine.splatalogId</vodml-id>
-                 <name>splatalogId</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>ivoa:stringIdentifier</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>1</minOccurs>
-                   <maxOccurs>1</maxOccurs>
-                 </multiplicity>
-               </attribute>
-               <attribute>
-                 <vodml-id>ExpectedSpectralLine.description</vodml-id>
-                 <name>description</name>
-                 <description></description>	    
-                 <datatype>
-                    <vodml-ref>ivoa:string</vodml-ref>
-                 </datatype>
-                 <multiplicity>
-                   <minOccurs>1</minOccurs>
-                   <maxOccurs>1</maxOccurs>
-                 </multiplicity>
-               </attribute>
-            </objectType>
-            <objectType>
                <vodml-id>PerformanceParameters</vodml-id>
                <name>PerformanceParameters</name>
                <description>The parameters required for observation to be useful for the science goal</description>	    
@@ -1144,6 +1061,59 @@
                  </datatype>
                  <multiplicity>
                    <minOccurs>0</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
+            <objectType>
+               <vodml-id>EVNSpectralLine</vodml-id>
+               <name>EVNSpectralLine</name>
+               <description>Spectral line for EVN observations</description>	    
+               <attribute>
+                 <vodml-id>EVNSpectralLine.restFrequency</vodml-id>
+                 <name>restFrequency</name>
+                 <description>The central rest frequency of the line</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>EVNSpectralLine.shift</vodml-id>
+                 <name>shift</name>
+                 <description>Frequency shift from observed frequency to rest frequency, specified in velocity, redshift or frequency</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>EVNSpectralLine.range</vodml-id>
+                 <name>range</name>
+                 <description>Frequency range around the rest frequency, specified in velocity or frequency</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>EVNSpectralLine.resolution</vodml-id>
+                 <name>resolution</name>
+                 <description>Resolution of the spectral line, specified in velocity or frequency</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </attribute>
@@ -1303,14 +1273,14 @@
                  </multiplicity>
                </composition>
                <composition>
-                 <vodml-id>TechnicalGoal.spectrum</vodml-id>
-                 <name>spectrum</name>
+                 <vodml-id>TechnicalGoal.spectralLine</vodml-id>
+                 <name>spectralLine</name>
                  <description></description>	    
                  <datatype>
-                    <vodml-ref>proposal:ScienceSpectralWindow</vodml-ref>
+                    <vodml-ref>proposal:EVNSpectralLine</vodml-ref>
                  </datatype>
                  <multiplicity>
-                   <minOccurs>1</minOccurs>
+                   <minOccurs>0</minOccurs>
                    <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                  <isOrdered>true</isOrdered>

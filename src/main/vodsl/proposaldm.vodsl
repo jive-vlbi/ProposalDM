@@ -189,12 +189,6 @@ observations, although the intention is that information about targets etc. coul
  	//TODO needs some concrete types
  }
   
-  otype ScienceSpectralWindow  "A spectral window for science use."
-  {   
-        spectralWindowSetup: SpectralWindowSetup  @?     "" ;
-        expectedSpectralLine: ExpectedSpectralLine  @*   as ordered composition  "" ;
-  }
- 
   dtype SpectralWindowSetup  "Science oriented definition of a spectral window."
   {   
         start: ivoa:RealQuantity   "The start of the spectral window" ;
@@ -204,15 +198,6 @@ observations, although the intention is that information about targets etc. coul
         polarization: coords:PolStateEnum  "desired polarization"; //FIXME - in general the STC polstate enum is not enough - how to say L circular for instance. - also do want multiple pol states in same window defn.
    }  
  
-  
-  otype ExpectedSpectralLine  "Brief description of a spectral line."
-  {   
-        restFrequency: ivoa:RealQuantity   "" ;
-        transition: ivoa:string @?  "" ;
-        splatalogId: ivoa:stringIdentifier   "" ; // IMPL is VAMDC more client friendly?
-        description: ivoa:string   "" ;
-  }
-  
  otype PerformanceParameters "The parameters required for observation to be useful for the science goal" 
  {
  	//TODO these need to be fleshed out.
@@ -229,6 +214,13 @@ observations, although the intention is that information about targets etc. coul
       cadenceDescription: ivoa:string @? "Description of the cadence of the epochs";
  }
  
+ otype EVNSpectralLine "Spectral line for EVN observations"
+ {
+      restFrequency: ivoa:RealQuantity "The central rest frequency of the line" ;
+      shift: ivoa:RealQuantity "Frequency shift from observed frequency to rest frequency, specified in velocity, redshift or frequency" ;
+      range: ivoa:RealQuantity "Frequency range around the rest frequency, specified in velocity or frequency" ;
+      resolution: ivoa:RealQuantity "Resolution of the spectral line, specified in velocity or frequency" ;
+ }
  
  abstract otype Observation "An observation - a pointing of the telescope at a part of the sky, occurs in a single non-overlapping time period" {
  	target references Target  "The actual target of the observation"; //IMPL this chould be multiple if field is to have any separate meaning - however aggregation pattern is discouraged.
@@ -262,7 +254,7 @@ otype VlbiObservation -> Observation "An observation that is intended for VLBI" 
  //REQ define technical aspects in science terms
  otype TechnicalGoal "collects together the technical goals of the proposal" {
  	performance : PerformanceParameters as composition "";
- 	spectrum: ScienceSpectralWindow @+ as ordered composition "";
+ 	spectralLine : EVNSpectralLine @* as ordered composition "";
  	
  }
  
