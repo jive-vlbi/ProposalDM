@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-06-30T09:50:01Z</lastModified>
+      <lastModified>2026-06-30T12:34:08Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1118,6 +1118,89 @@
                  </multiplicity>
                </attribute>
             </objectType>
+            <objectType>
+               <vodml-id>PulsarGate</vodml-id>
+               <name>PulsarGate</name>
+               <description>A gate for pulsar observations</description>	    
+               <attribute>
+                 <vodml-id>PulsarGate.phaseStart</vodml-id>
+                 <name>phaseStart</name>
+                 <description>Start phase of the gate</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>PulsarGate.phaseEnd</vodml-id>
+                 <name>phaseEnd</name>
+                 <description>End phase of the gate</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>PulsarGate.numberOfBins</vodml-id>
+                 <name>numberOfBins</name>
+                 <description>Number of bins in the gate</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:integer</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
+            <objectType>
+               <vodml-id>CorrelatorParameters</vodml-id>
+               <name>CorrelatorParameters</name>
+               <description>Parameters for the correlation.</description>	    
+               <composition>
+                 <vodml-id>CorrelatorParameters.pulsarGates</vodml-id>
+                 <name>pulsarGates</name>
+                 <description>Pulsar gates to be correlated</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:PulsarGate</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+                 <isOrdered>true</isOrdered>
+               </composition>
+               <attribute>
+                 <vodml-id>CorrelatorParameters.fieldOfView</vodml-id>
+                 <name>fieldOfView</name>
+                 <description>Field of view</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>CorrelatorParameters.doCrossHands</vodml-id>
+                 <name>doCrossHands</name>
+                 <description>Whether to correlate cross hands</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:boolean</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
             <objectType abstract="true">
                <vodml-id>Observation</vodml-id>
                <name>Observation</name>
@@ -1266,6 +1349,18 @@
                  <description></description>	    
                  <datatype>
                     <vodml-ref>proposal:PerformanceParameters</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </composition>
+               <composition>
+                 <vodml-id>TechnicalGoal.correlatorParameters</vodml-id>
+                 <name>correlatorParameters</name>
+                 <description></description>	    
+                 <datatype>
+                    <vodml-ref>proposal:CorrelatorParameters</vodml-ref>
                  </datatype>
                  <multiplicity>
                    <minOccurs>1</minOccurs>

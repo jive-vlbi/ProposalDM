@@ -221,6 +221,20 @@ observations, although the intention is that information about targets etc. coul
       range: ivoa:RealQuantity "Frequency range around the rest frequency, specified in velocity or frequency" ;
       resolution: ivoa:RealQuantity "Resolution of the spectral line, specified in velocity or frequency" ;
  }
+
+otype PulsarGate "A gate for pulsar observations"
+{
+     phaseStart: ivoa:RealQuantity "Start phase of the gate" ;
+     phaseEnd: ivoa:RealQuantity "End phase of the gate" ;
+     numberOfBins: ivoa:integer "Number of bins in the gate" ;
+}
+
+ otype CorrelatorParameters "Parameters for the correlation."
+ {
+      pulsarGates: PulsarGate @* as ordered composition "Pulsar gates to be correlated";
+      fieldOfView: ivoa:RealQuantity "Field of view";
+      doCrossHands: ivoa:boolean "Whether to correlate cross hands";
+ }
  
  abstract otype Observation "An observation - a pointing of the telescope at a part of the sky, occurs in a single non-overlapping time period" {
  	target references Target  "The actual target of the observation"; //IMPL this chould be multiple if field is to have any separate meaning - however aggregation pattern is discouraged.
@@ -252,11 +266,11 @@ otype VlbiObservation -> Observation "An observation that is intended for VLBI" 
 }
  
  //REQ define technical aspects in science terms
- otype TechnicalGoal "collects together the technical goals of the proposal" {
- 	performance : PerformanceParameters as composition "";
- 	spectralLine : EVNSpectralLine @* as ordered composition "";
- 	
- }
+otype TechnicalGoal "collects together the technical goals of the proposal" {
+      performance : PerformanceParameters as composition "";
+      correlatorParameters : CorrelatorParameters as composition "";
+      spectralLine : EVNSpectralLine @* as ordered composition "";
+}
  
  otype RequestedResources {
       name: ivoa:string @? "An optional descriptive name for the resource";
