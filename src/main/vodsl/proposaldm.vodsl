@@ -41,6 +41,7 @@ observations, although the intention is that information about targets etc. coul
     eMerlin: ExtraRequirementJustification as composition "does the proposal request eMERLIN";
     eVlbi: ExtraRequirementJustification as composition "does the proposal require eVLBI";
     triggered: ExtraRequirementJustification as composition "does the proposal request triggered observations";
+    aiAcknowledged: ivoa:boolean "whether the proper use of AI has been acknowledged";
  //   submitted: ivoa:boolean @? "whether the proposal is submitted"; //note that submitted proposals are not expected to be editable..  made optional to allow for not setting for not submitted proposals
     
  }
