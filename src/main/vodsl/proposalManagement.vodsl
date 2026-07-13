@@ -100,6 +100,7 @@
  	tac : TAC as composition "The time allocation committee";
  	submittedProposals : SubmittedProposal @* as composition "the proposals that have been submitted in this cycle";
  	allocatedProposals : AllocatedProposal @* as composition "the proposals that have been successful and allocated time";
+	isImmediate : ivoa:boolean "whether proposals submitted to this cycle get an immediate response";
  }
  
  otype Reviewer  "assigned to review the proposal" {

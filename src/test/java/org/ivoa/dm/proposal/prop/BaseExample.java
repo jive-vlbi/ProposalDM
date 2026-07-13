@@ -91,6 +91,7 @@ public abstract class BaseExample {
             c.title="test cycle";
             c.code="EM01";
             c.tac = tac;
+            c.isImmediate = false;
         };
 
     }
