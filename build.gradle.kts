@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "org.javastro.ivoa.dm"
-version = "0.6.6"
+version = "0.4.0-jive"
 
 
 vodml {
