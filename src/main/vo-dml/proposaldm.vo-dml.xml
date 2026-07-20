@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-07-07T12:58:17Z</lastModified>
+      <lastModified>2026-07-16T09:21:29Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1350,6 +1350,18 @@
                    <maxOccurs>-1</maxOccurs>
                  </multiplicity>
                </reference>
+               <composition>
+                 <vodml-id>VlbiObservation.multiPhaseCenter</vodml-id>
+                 <name>multiPhaseCenter</name>
+                 <description>The phase centers to be correlated</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:Target</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+               </composition>
             </objectType>
             <objectType>
                <vodml-id>TechnicalGoal</vodml-id>

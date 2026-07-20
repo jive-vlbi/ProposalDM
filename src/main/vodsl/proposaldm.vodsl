@@ -264,6 +264,7 @@ Fringefinder  ""
 otype VlbiObservation -> Observation "An observation that is intended for VLBI" {
      phaseReference @* references Target "The phase reference sources for this observation";
      checkSource @* references Target "The check source for this observation";
+     multiPhaseCenter: Target @* as composition "The phase centers to be correlated";
 }
  
  //REQ define technical aspects in science terms
