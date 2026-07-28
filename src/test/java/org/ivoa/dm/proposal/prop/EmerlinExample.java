@@ -105,7 +105,6 @@ public class EmerlinExample extends BaseObservatoryExample implements TACFunctio
             cy.title = "Cycle 19";
             cy.instructions = "https://www.e-merlin.ac.uk/observe.html#call";
             cy.possibleGrades = Arrays.asList(grades);
-            cy.observingModes = Arrays.asList(obsModes);
             cy.availableResources = new AvailableResources(List.of(availableObservingTime));//IMPL is there one too many layers of encapsulation here?
 
         }));

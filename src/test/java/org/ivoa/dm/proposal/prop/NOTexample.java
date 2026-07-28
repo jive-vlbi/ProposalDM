@@ -141,7 +141,6 @@ public class NOTexample extends BaseObservatoryExample implements TACFunctions {
             cy.title = "Period 71";
             cy.instructions = "https://www.not.iac.es/observing/proposals/P71/";
             cy.possibleGrades = Arrays.asList(grades);
-            cy.observingModes = Arrays.asList(obsModes);
             cy.availableResources = new AvailableResources(List.of(availableObservingTime));//IMPL is there one too many layers of encapsulation here?
 
         }));

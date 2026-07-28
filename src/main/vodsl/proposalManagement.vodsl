@@ -92,9 +92,6 @@
  	code: ivoa:string @? "human readable code for the cycle";
  	instructions: ivoa:anyURI @? "pointer to more detailed instructions about the cycle";
  	submissionDeadline : ivoa:datetime @? "the date by which observing proposals must be submitted to be considered for this cycle";
- 	observationSessionStart : ivoa:datetime "the start date of the observing cycle";
- 	observationSessionEnd: ivoa:datetime "the end date of the observing cycle";
- 	observingModes: ObservingMode @+ as composition "the possible observing modes offered in the cycle";
  	availableResources : AvailableResources as composition "";
  	possibleGrades : AllocationGrade @+ as composition "The possible grades that can be allocated for this cycle";
  	tac : TAC as composition "The time allocation committee";

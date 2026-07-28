@@ -86,8 +86,6 @@ public abstract class BaseExample {
     protected Consumer<ProposalCycle.ProposalCycleBuilder> cycleCommonSetup() {
         return c -> {
             c.submissionDeadline = new GregorianCalendar(2022, 3, 15).getTime();
-            c.observationSessionStart = new GregorianCalendar(2022, 6, 1).getTime();
-            c.observationSessionEnd = new GregorianCalendar(2022, 9, 1).getTime();
             c.title="test cycle";
             c.code="EM01";
             c.tac = tac;

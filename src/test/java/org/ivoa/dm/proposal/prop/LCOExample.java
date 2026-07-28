@@ -62,7 +62,6 @@ public class LCOExample extends BaseObservatoryExample implements TACFunctions {
           cycle = createProposalCycle(cycleCommonSetup().andThen(cy -> {
             cy.observatory = observatory;
             cy.possibleGrades = Arrays.asList(grades);
-            cy.observingModes = Arrays.asList(obsModes);
             cy.availableResources = new AvailableResources(List.of(availableObservingTime));//IMPL is there one too many layers of encapsulation here?
 
         }));
