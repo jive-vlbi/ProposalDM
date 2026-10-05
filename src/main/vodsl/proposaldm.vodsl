@@ -57,12 +57,18 @@ observations, although the intention is that information about targets etc. coul
  	//IMPL could also put information about the type of relationship
  }
  
-  otype Person "person connected with the proposal" {
- 	fullName : ivoa:string "The given names for the person";
+ otype Person "person connected with the proposal" {
+     fullName : ivoa:string "The given names for the person";
  	eMail : ivoa:string "an email that can be used to communicate with the person"; // note that this is not considered a unique identifier for the person in any fashion.
  	homeInstitute references Organization ""; //IMPL - this might not be necessary - could probably be learned from ORCID if needed
-  orcidId : ivoa:stringIdentifier @? "orcid id see https://orcid.org"; /* something like ORCID this is going to have to be the globally unique identifier that can be used with different AAI systems  */
-  
+     orcidId : ivoa:stringIdentifier @? "orcid id see https://orcid.org"; /* something like ORCID this is going to have to be the globally unique identifier that can be used with different AAI systems  */
+     deleted: ivoa:boolean "whether the person has been deleted";
+ }
+
+ otype ArchivedPerson "data about a person required for archival purposes on proposal submission" {
+     fullName : ivoa:string "The given names for the person";
+     address: ivoa:string "The address where the person was based";
+     currentPerson references Person "reference to the current person";
  }
  
  

@@ -9,7 +9,7 @@
       <title>Proposal Management</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-07-27T15:31:55Z</lastModified>
+      <lastModified>2026-09-30T12:16:39Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -743,6 +743,18 @@
                  <description>the reviews</description>	    
                  <datatype>
                     <vodml-ref>proposalManagement:ProposalReview</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>0</minOccurs>
+                   <maxOccurs>-1</maxOccurs>
+                 </multiplicity>
+               </composition>
+               <composition>
+                 <vodml-id>SubmittedProposal.archivedPersons</vodml-id>
+                 <name>archivedPersons</name>
+                 <description>the investigators as persons at time of submission</description>	    
+                 <datatype>
+                    <vodml-ref>proposal:ArchivedPerson</vodml-ref>
                  </datatype>
                  <multiplicity>
                    <minOccurs>0</minOccurs>

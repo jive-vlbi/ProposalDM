@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-07-16T09:21:29Z</lastModified>
+      <lastModified>2026-09-30T12:23:36Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -476,6 +476,59 @@
                    <maxOccurs>1</maxOccurs>
                  </multiplicity>
                </attribute>
+               <attribute>
+                 <vodml-id>Person.deleted</vodml-id>
+                 <name>deleted</name>
+                 <description>whether the person has been deleted</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:boolean</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+            </objectType>
+            <objectType>
+               <vodml-id>ArchivedPerson</vodml-id>
+               <name>ArchivedPerson</name>
+               <description>data about a person required for archival purposes on proposal submission</description>	    
+               <attribute>
+                 <vodml-id>ArchivedPerson.fullName</vodml-id>
+                 <name>fullName</name>
+                 <description>The given names for the person</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>ArchivedPerson.address</vodml-id>
+                 <name>address</name>
+                 <description>The address where the person was based</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:string</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <reference>
+                 <vodml-id>ArchivedPerson.currentPerson</vodml-id>
+                 <name>currentPerson</name>
+                 <description>reference to the current person</description>	    
+                 <datatype>
+                   <vodml-ref>proposal:Person</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </reference>
             </objectType>
             <objectType>
                <vodml-id>Investigator</vodml-id>

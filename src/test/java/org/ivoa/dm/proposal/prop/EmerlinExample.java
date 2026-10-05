@@ -123,8 +123,13 @@ public class EmerlinExample extends BaseObservatoryExample implements TACFunctio
                 new ObservationConfiguration(frozenProposal.getObservations(),obsModes[0])
                 );
         
-        
-        final SubmittedProposal submittedProposal = new SubmittedProposal( frozenProposal, "EmCode",obsConfigs,new GregorianCalendar(2022, 3, 14).getTime(),  false, new GregorianCalendar(2022, 4, 30).getTime(),  null );
+        List<ArchivedPerson> archivedPersons = new ArrayList<>();
+        for (Investigator investigator : frozenProposal.getInvestigators()) {
+            Person person = investigator.getPerson();
+            archivedPersons.add(new ArchivedPerson(person.getFullName(), person.getHomeInstitute().getAddress(), person));
+        }
+
+        final SubmittedProposal submittedProposal = new SubmittedProposal( frozenProposal, "EmCode",obsConfigs,new GregorianCalendar(2022, 3, 14).getTime(),  false, new GregorianCalendar(2022, 4, 30).getTime(),  null, archivedPersons );
 
 
         // "review" proposal

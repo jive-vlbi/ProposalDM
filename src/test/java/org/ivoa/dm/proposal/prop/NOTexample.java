@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.ArrayList;
 
 import org.ivoa.dm.ivoa.Ivoid;
 import org.ivoa.dm.ivoa.RealQuantity;
@@ -161,7 +162,13 @@ public class NOTexample extends BaseObservatoryExample implements TACFunctions {
                 new ObservationConfiguration(frozenProposal.getObservations(),obsModes[0])
                 );
         
-        final SubmittedProposal submittedProposal = new SubmittedProposal( frozenProposal, "NOTcode", obsConfigs,new GregorianCalendar(2022, 3, 14).getTime(),  false, new GregorianCalendar(2022, 4, 30).getTime(),  null );
+        List<ArchivedPerson> archivedPersons = new ArrayList<>();
+        for (Investigator investigator : frozenProposal.getInvestigators()) {
+            Person person = investigator.getPerson();
+            archivedPersons.add(new ArchivedPerson(person.getFullName(), person.getHomeInstitute().getAddress(), person));
+        }
+
+        final SubmittedProposal submittedProposal = new SubmittedProposal( frozenProposal, "NOTcode", obsConfigs,new GregorianCalendar(2022, 3, 14).getTime(),  false, new GregorianCalendar(2022, 4, 30).getTime(),  null, archivedPersons );
 
         // "review" proposal
         ProposalReview review = ProposalReview.createProposalReview(pr -> {
