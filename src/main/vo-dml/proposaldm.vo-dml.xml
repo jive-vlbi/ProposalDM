@@ -12,7 +12,7 @@
       <title>Proposal</title>
       <author>Paul Harrison</author>
       <version>0.6</version>
-      <lastModified>2026-09-30T12:23:36Z</lastModified>
+      <lastModified>2026-10-27T15:55:03Z</lastModified>
       <import>
         <name>ivoa</name>
         <version>1.1</version>
@@ -1174,6 +1174,18 @@
                  <vodml-id>EVNSpectralLine.resolution</vodml-id>
                  <name>resolution</name>
                  <description>Resolution of the spectral line, specified in velocity or frequency</description>	    
+                 <datatype>
+                    <vodml-ref>ivoa:RealQuantity</vodml-ref>
+                 </datatype>
+                 <multiplicity>
+                   <minOccurs>1</minOccurs>
+                   <maxOccurs>1</maxOccurs>
+                 </multiplicity>
+               </attribute>
+               <attribute>
+                 <vodml-id>EVNSpectralLine.channelSensitivity</vodml-id>
+                 <name>channelSensitivity</name>
+                 <description>Sensitivity per spectral channel</description>	    
                  <datatype>
                     <vodml-ref>ivoa:RealQuantity</vodml-ref>
                  </datatype>

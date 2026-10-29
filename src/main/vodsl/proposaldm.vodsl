@@ -227,6 +227,7 @@ observations, although the intention is that information about targets etc. coul
       shift: ivoa:RealQuantity "Frequency shift from observed frequency to rest frequency, specified in velocity, redshift or frequency" ;
       range: ivoa:RealQuantity "Frequency range around the rest frequency, specified in velocity or frequency" ;
       resolution: ivoa:RealQuantity "Resolution of the spectral line, specified in velocity or frequency" ;
+      channelSensitivity: ivoa:RealQuantity "Sensitivity per spectral channel" ;
  }
 
 otype PulsarGate "A gate for pulsar observations"
